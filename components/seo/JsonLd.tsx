@@ -48,12 +48,23 @@ export default function JsonLd() {
         },
 
         knowsAbout: [
-          "Real Estate Investment",
+          "Real Estate Brokerage",
           "Property Development",
-          "Tourism Investment",
-          "Technology Investment",
+          "Property Valuation",
+          "Real Estate Consulting",
+          "Property Management",
           "Oman Investment Opportunities",
         ],
+
+        telephone: "+96899481717",
+        email: "info@almalakiyah.com",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "Al Sail Building, 3rd Floor",
+          addressLocality: "Salalah",
+          addressRegion: "Dhofar",
+          addressCountry: "OM",
+        },
 
         contactPoint: {
           "@type": "ContactPoint",

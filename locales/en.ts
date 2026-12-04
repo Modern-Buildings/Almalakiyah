@@ -1,125 +1,115 @@
-export const en = {
+import type { ar } from "./ar";
+
+export const en: typeof ar = {
+  brand: "Almalakiyah Investment",
   nav: {
-    whoWeAre: "Who We Are",
-    investmentJourney: "Investment Journey",
+    home: "Home",
     services: "Services",
-    projects: "Projects",
-    contact: "Contact Us",
-    lang: "العربية"
+    opportunities: "Opportunities",
+    process: "How we work",
+    about: "About",
+    follow: "Follow us",
+    contact: "Contact",
+    lang: "العربية",
+    menu: "Menu",
   },
   hero: {
-    title: "Al-Malakiyah Investment",
-    subtitle: "An Ambitious Vision",
-    highlight: "Strategic Partnerships",
-    subtitle2: "Sustainable Investments",
-    desc: "We invest in real estate tourism and technology to build sustainable projects that contribute to the development of the Sultanate of Oman and create long-term value for our partners and society",
-    title1: "From the heart of Dhofar",
-    title2: "We forge opportunities that endure",
-    btnExplore: "Explore Our Projects",
-    btnContact: "Discover Our Company",
-    scroll: "Scroll"
+    eyebrow: "Salalah · Sultanate of Oman",
+    line1: "Trust, built.",
+    line2: "Vision, extended.",
+    desc: "Brokerage, development, valuation, consulting and property management. We read the market, verify the documents, and build real estate decisions on knowledge, not guesswork.",
+    ctaPrimary: "Chat on WhatsApp",
+    ctaSecondary: "Explore our services",
+    facts: [
+      { n: "5", l: "Integrated services" },
+      { n: "6", l: "Clear project steps" },
+      { n: "Dhofar", l: "Based in Salalah" },
+    ],
+    scroll: "Scroll",
   },
-  whoWeAre: {
-    title: "Who We Are",
-    desc: "Al-Malakiyah is your trusted partner in transforming strategic opportunities into sustainable high-yield investment projects",
-    stats: {
-      sectors: "Target Sectors",
-      projects: "Projects Executed",
-      partnerships: "Strategic Partnerships"
-    }
+  services: {
+    eyebrow: "What we do",
+    title: "Five services. One journey.",
+    desc: "From the first question about a plot to managing the property after completion, we guide you with clear steps.",
+    ask: "Ask about this service",
+    items: [
+      { key: "brokerage", ar: "وساطة", en: "Brokerage", desc: "We connect sellers and buyers and present land and property with clear information: location, area, permitted use and price." },
+      { key: "development", ar: "تطوير", en: "Development", desc: "From land to project: study, planning and managing the development stages with the right partners." },
+      { key: "valuation", ar: "تثمين", en: "Valuation", desc: "A professional estimate of market value for selling, buying, financing or partnering." },
+      { key: "consulting", ar: "استشارات", en: "Consulting", desc: "Professional advice before the decision: site feasibility, permitted use and the investment options available." },
+      { key: "management", ar: "إدارة عقارات", en: "Property Management", desc: "Managing the property asset, protecting its value and keeping it running smoothly." },
+    ],
   },
-  whyOman: {
-    title: "Why the Sultanate of Oman?",
-    desc: "The Sultanate of Oman stands as a premier investment destination With its strategic geopolitical location robust macroeconomic stability business-friendly ecosystem and state-of-the-art infrastructure Oman offers a diverse portfolio of investment opportunities aligned with the ambitious objectives of Oman Vision 2040",
-    points: [
-      "A strategic geographical position seamlessly connecting global markets",
-      "A robust economy with a highly attractive investment climate",
-      "World-class modern infrastructure",
-      "A diversified portfolio of lucrative investment opportunities",
-      "Unwavering government backing aligned with Oman Vision 2040"
-    ]
+  opportunities: {
+    eyebrow: "Real estate opportunities",
+    title: "Four gates before any opportunity",
+    desc: "We do not list everything that reaches us. Each opportunity passes four gates, and what clears them is worth your time.",
+    gates: [
+      { t: "Title & ownership", d: "Verifying documents, registration status and that the property is free of encumbrances." },
+      { t: "Location & permitted use", d: "Land use, permitted height, setbacks and surrounding services." },
+      { t: "Feasibility & numbers", d: "Comparing the price with the area and reading the feasibility before committing." },
+      { t: "Partners & delivery", d: "Clear parties, delivery bodies and a plan to move from idea to project." },
+    ],
+    catsTitle: "What we list on our page",
+    cats: ["Residential land", "Commercial land", "Investment land", "Leased properties", "Industrial properties", "Villas & homes"],
+    note: "Opportunities change constantly, and we announce them first on Instagram.",
+    ctaPrimary: "Request available opportunities",
+    ctaSecondary: "See what is new on Instagram",
+    disclaimer: "Information is for general awareness and is not a promise of return or profit.",
   },
-  strategy: {
-    title: "Our Strategy",
-    points: [
-      { title: "Investment Opportunity Analysis", desc: "We assess each opportunity with rigor to identify projects capable of creating enduring value" },
-      { title: "Building Partnerships", desc: "We bring stakeholders together through trusted relationships and complementary expertise" },
-      { title: "Enabling Investment Partnerships", desc: "We turn partnerships into executable projects through integrated solutions that support long-term growth" }
-    ]
-  },
-  sectors: {
-    title: "Key Investment Sectors",
-    cards: [
-      { title: "Real Estate", desc: "Developing and investing in premium high-yield real estate projects" },
-      { title: "Tourism", desc: "Championing landmark tourism developments that elevate Oman's stature as a premier global destination" },
-      { title: "Technology", desc: "Investing in cutting-edge digital solutions and forward-looking technologies" }
-    ]
-  },
-  workflow: {
-    title: "Our Methodology",
+  process: {
+    eyebrow: "How we work",
+    title: "From idea to project in six steps",
     steps: [
-      "Research & Market Analysis",
-      "Opportunity Identification",
-      "Feasibility Assessment",
-      "Strategic Investment Planning",
-      "Investor Acquisition",
-      "Project Execution & Development"
-    ]
+      "Research & analysis",
+      "Investment opportunity",
+      "Market analysis",
+      "Investment planning",
+      "Attracting investors",
+      "Project development",
+    ],
   },
-  partnerships: {
-    title: "Strategic Partnerships",
-    desc: "We firmly believe that sustained investment success is rooted in the strength of strategic partnerships",
-    badges: ["Strategic Partners", "Global Alliances", "Key Collaborators"]
+  about: {
+    eyebrow: "About us",
+    title: "Your partner in turning opportunities into sustainable projects",
+    desc: "Almalakiyah Investment is an Omani company based in Salalah, working in real estate, tourism and technology, connecting investors with landowners, partners and the relevant authorities.",
+    visionTitle: "Our vision",
+    visionDesc: "To enable high-quality investment in the Sultanate of Oman by developing investment opportunities and building strategic partnerships that support sustainable economic growth.",
+    missionTitle: "Our mission",
+    missionDesc: "To study opportunities, connect investors with partners and relevant bodies, and deliver integrated solutions that turn ideas into successful projects with economic and developmental impact.",
+    valuesTitle: "Our values",
+    values: ["Professionalism", "Innovation", "Partnership", "Sustainability", "Reliability"],
+    whyTitle: "Why the Sultanate of Oman?",
+    why: [
+      "A strategic location linking global markets",
+      "A stable economy and attractive investment climate",
+      "Modern infrastructure",
+      "Diverse investment opportunities",
+      "Aligned with Oman Vision 2040",
+    ],
   },
-  visionMission: {
-    visionTitle: "Our Vision",
-    visionDesc: "To empower transformative investments within the Sultanate of Oman by cultivating premium opportunities and forging strategic partnerships that drive sustainable economic development",
-    missionTitle: "Our Mission",
-    missionDesc: "To facilitate high-caliber investments through meticulous opportunity analysis seamlessly connecting investors with key stakeholders and delivering end-to-end solutions that translate visionary ideas into highly successful projects with profound economic and developmental impact",
-    valuesTitle: "Our Core Values",
-    values: ["Professionalism", "Innovation", "Partnership", "Sustainability", "Reliability"]
-  },
-  goals: {
-    title: "Our Goals",
-    list: [
-      "Attracting tier-one local and international foreign direct investments",
-      "Curating and developing high-value sustainable investment opportunities",
-      "Facilitating seamless connections among investors leading corporations landowners and key government entities",
-      "Establishing enduring mutually beneficial partnerships across both the public and private sectors",
-      "Contributing to the realization of sustainable legacy-building projects that will serve future generations"
-    ]
+  instagram: {
+    eyebrow: "Instagram",
+    title: "Follow us on Instagram",
+    desc: "New real estate opportunities, pre-purchase tips and a simple reading of Oman's property market.",
+    handle: "almalakiyah_inv",
+    follow: "Follow",
+    viewPost: "View post",
+    fallbackNote: "Selected posts from our page",
+    seeAll: "All posts on Instagram",
   },
   footer: {
-    ctaTitle: "Do you have a visionary investment opportunity or a promising project?",
-    ctaSubtitle: "Let's embark on a journey of strategic partnership",
-    btnContact: "Contact Us",
-    quickLinks: "Quick Links",
-    contactUs: "Contact Us",
-    address: "Sultanate of Oman - Dhofar Governorate - Salalah - Al Sail Building - Third Floor"
+    ctaTitle: "Do you have land or an investment opportunity?",
+    ctaSubtitle: "Let's start the partnership.",
+    whatsapp: "WhatsApp",
+    call: "Call",
+    email: "Email",
+    address: "Sultanate of Oman · Dhofar · Salalah · Al Sail Building · 3rd Floor",
+    quickLinks: "Quick links",
+    followUs: "Follow us",
+    rights: "All rights reserved",
+    cr: "C.R.: 2211653",
   },
-  projectsPage: {
-    title1: "Visual",
-    title2: "Landmarks",
-    description: "Every project is an independent masterpiece Explore our portfolio of pioneering architectural developments that are reshaping the skylines of future cities",
-    project1: {
-      title: "Al-Malakiyah Residence Tower",
-      location: "Salalah Oman",
-      status: "2027"
-    },
-    project2: {
-      title: "Al-Naseem Luxury Villas",
-      location: "Dubai UAE",
-      status: "2025"
-    },
-    project3: {
-      title: "Al-Waha Residential Complex",
-      location: "Riyadh KSA",
-      status: "COMPLETED"
-    },
-    project4: {
-      title: "Downtown Financial Towers",
-      location: "Jeddah KSA",
-      status: "IN PROGRESS"
-    }
-  }
+  whatsappMsg: "Hello, I would like to inquire about Almalakiyah Investment services.",
+  whatsappService: "Hello, I would like to inquire about the service: ",
 };

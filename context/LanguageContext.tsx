@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, { createContext, useContext, useEffect, useState } from "react";
 import { en } from "../locales/en";
 import { ar } from "../locales/ar";
 
@@ -15,46 +15,40 @@ interface LanguageContextType {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
+/**
+ * Arabic is rendered on the server (best for SEO + first paint, no blank screen).
+ * The saved language preference is applied right after hydration.
+ */
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [language, setLanguage] = useState<Language>("ar");
-  const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
-    setIsMounted(true);
-    // Check local storage or browser preference
-    const savedLang = localStorage.getItem("app-language") as Language;
-    if (savedLang && (savedLang === "ar" || savedLang === "en")) {
-      setLanguage(savedLang);
+    try {
+      const saved = localStorage.getItem("app-language");
+      if (saved === "ar" || saved === "en") setLanguage(saved);
+    } catch {
+      /* storage unavailable */
     }
   }, []);
 
   useEffect(() => {
-    if (isMounted) {
-      document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
-      document.documentElement.lang = language;
+    document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+    document.documentElement.lang = language;
+    try {
       localStorage.setItem("app-language", language);
+    } catch {
+      /* ignore */
     }
-  }, [language, isMounted]);
+  }, [language]);
 
-  const toggleLanguage = () => {
-    setLanguage((prev) => (prev === "ar" ? "en" : "ar"));
-  };
+  const toggleLanguage = () => setLanguage((prev) => (prev === "ar" ? "en" : "ar"));
+  const t: Dictionary = language === "ar" ? ar : en;
 
-  const t = language === "ar" ? ar : en;
-
-  return (
-    <LanguageContext.Provider value={{ language, toggleLanguage, t }}>
-      <div style={{ visibility: isMounted ? "visible" : "hidden", width: '100%', height: '100%' }}>
-        {children}
-      </div>
-    </LanguageContext.Provider>
-  );
+  return <LanguageContext.Provider value={{ language, toggleLanguage, t }}>{children}</LanguageContext.Provider>;
 }
 
 export function useLanguage() {
   const context = useContext(LanguageContext);
-  if (context === undefined) {
-    throw new Error("useLanguage must be used within a LanguageProvider");
-  }
+  if (context === undefined) throw new Error("useLanguage must be used within a LanguageProvider");
   return context;
 }

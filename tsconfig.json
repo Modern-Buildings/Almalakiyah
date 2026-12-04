@@ -36,9 +36,10 @@
     ".next/dev/types/**/*.ts"
   ],
   "exclude": [
+    "archive",
     "node_modules",
+    "scripts",
     "supabase",
-    "worker",
-    "scripts"
+    "worker"
   ]
 }

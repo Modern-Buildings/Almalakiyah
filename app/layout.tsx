@@ -1,34 +1,40 @@
-import type { Metadata } from "next";
-import { Zain, Alexandria } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import { LanguageProvider } from "@/context/LanguageContext";
 import "./css/style.css";
+import "./css/site.css";
 
-const zain = Zain({
-  subsets: ["arabic"],
-  weight: ["300", "400", "700", "800", "900"],
-  variable: "--font-zain",
+// Tajawal (SIL OFL) — self-hosted, subsetted WOFF, no external font requests.
+const tajawal = localFont({
+  src: [
+    { path: "./fonts/Tajawal-Regular.woff", weight: "400", style: "normal" },
+    { path: "./fonts/Tajawal-Medium.woff", weight: "500", style: "normal" },
+    { path: "./fonts/Tajawal-Bold.woff", weight: "700", style: "normal" },
+    { path: "./fonts/Tajawal-ExtraBold.woff", weight: "800", style: "normal" },
+  ],
+  variable: "--font-tajawal",
   display: "swap",
-});
-
-const alexandria = Alexandria({
-  subsets: ["arabic", "latin"],
-  variable: "--font-alexandria",
-  display: "swap",
+  fallback: ["system-ui", "Segoe UI", "sans-serif"],
 });
 
 export const metadata: Metadata = {
-  title: "الملكية العقارية | Almalakiyah Real Estate",
-  description: "شركة الملكية العقارية للاستثمار والتطوير العقاري",
+  title: "الملكية للاستثمار | Almalakiyah Investment",
+  description: "وساطة وتطوير وتثمين واستشارات وإدارة عقارات في صلالة وسلطنة عُمان.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: "#761113",
+  width: "device-width",
+  initialScale: 1,
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ar" dir="rtl" className={`${zain.variable} ${alexandria.variable}`}>
-      <body className="font-zain antialiased bg-[#090D16] text-white selection:bg-[#C9A050] selection:text-black">
+    <html lang="ar" dir="rtl" className={tajawal.variable} suppressHydrationWarning>
+      <body className="mk">
+        <noscript>
+          <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
         <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
